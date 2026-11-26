@@ -59,6 +59,7 @@ echo "Install stuff with cargo"
 cargo install cargo-update # update all with cargo install-update -a
 cargo install git-delta
 cargo install fnm
+cargo install phpantom_lsp
 cargo install --git https://github.com/xrelkd/clipcat clipcatd clipcatctl clipcat-menu
 cargo install --locked tree-sitter-cli
 

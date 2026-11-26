@@ -247,7 +247,7 @@ local servers = {
 			},
 		},
 	},
-	phpactor = {},
+	phpantom_lsp = {},
 	vimls = {},
 	jsonnet_ls = {},
 	bashls = {},
