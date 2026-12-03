@@ -230,12 +230,41 @@ local lspconfig = require('lspconfig')
 local runtime_path = vim.split(package.path, ';')
 table.insert(runtime_path, "lua/?.lua")
 table.insert(runtime_path, "lua/?/init.lua")
+
+-- Projects on TypeScript 7 (no lib/tsserver.js) get its own `tsc --lsp`; all others keep ts_ls.
+-- Gate both here rather than wrapping lspconfig's tsc root_dir: every read of
+-- vim.lsp.config.tsc reloads it, so its binary cache never reaches its cmd.
+local ts_lockfiles = { 'package-lock.json', 'yarn.lock', 'pnpm-lock.yaml', 'bun.lockb', 'bun.lock' }
+local function ts7_root(bufnr)
+	local root = vim.fs.root(bufnr, ts_lockfiles)
+	if root and vim.uv.fs_stat(root .. '/node_modules/typescript/package.json')
+		and not vim.uv.fs_stat(root .. '/node_modules/typescript/lib/tsserver.js') then
+		return root
+	end
+end
+local ts_ls_root = vim.lsp.config.ts_ls.root_dir
+local ts_ls_opts = {
+	root_dir = function(bufnr, on_dir)
+		if not ts7_root(bufnr) then ts_ls_root(bufnr, on_dir) end
+	end,
+}
+local tsc_opts = {
+	root_dir = function(bufnr, on_dir)
+		local root = ts7_root(bufnr)
+		if root then on_dir(root) end
+	end,
+	cmd = function(dispatchers, config)
+		return vim.lsp.rpc.start({ config.root_dir .. '/node_modules/.bin/tsc', '--lsp', '--stdio' }, dispatchers)
+	end,
+}
+
 local servers = {
 	-- TODO css/scss html etc: https://github.com/neovim/nvim-lspconfig/blob/master/doc/server_configurations.md#tailwindcss
 	clangd = {},
 	rust_analyzer = {},
 	pyright = {},
-	ts_ls = {},
+	ts_ls = ts_ls_opts,
+	tsc = tsc_opts,
 	gopls = {
 		settings = {
 			gopls = {
