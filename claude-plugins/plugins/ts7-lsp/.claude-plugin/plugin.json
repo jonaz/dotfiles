@@ -1,0 +1,24 @@
+{
+  "name": "ts7-lsp",
+  "description": "TypeScript language server that also works on TypeScript 7: runs the project's tsc --lsp (pull diagnostics turned into pushed ones) when it has no tsserver.js, else typescript-language-server. Needs bin/ts7-lsp on PATH.",
+  "version": "1.0.0",
+  "author": {
+    "name": "jonaz"
+  },
+  "lspServers": {
+    "typescript": {
+      "command": "ts7-lsp",
+      "args": [],
+      "extensionToLanguage": {
+        ".ts": "typescript",
+        ".tsx": "typescriptreact",
+        ".js": "javascript",
+        ".jsx": "javascriptreact",
+        ".mts": "typescript",
+        ".cts": "typescript",
+        ".mjs": "javascript",
+        ".cjs": "javascript"
+      }
+    }
+  }
+}

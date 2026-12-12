@@ -52,6 +52,7 @@ i ansible-lint
 i alacritty
 i ripgrep fd
 i bash-language-server
+i typescript-language-server # ts7-lsp falls back to it outside TypeScript 7 projects
 i lua-language-server
 i rust
 
@@ -122,6 +123,19 @@ lnk "nvim" ".config/nvim"
 lnk "alacritty" ".config/alacritty"
 lnk "i3exit" "bin/i3exit"
 lnk "clipcat" ".config/clipcat"
+lnk "claude-plugins/plugins/ts7-lsp/bin/ts7-lsp" "bin/ts7-lsp"
+
+# ts7-lsp replaces typescript-lsp: it also works on TypeScript 7 (see claude-plugins/README.md).
+# Loaded in place from this checkout, so a git pull updates it at the next session start.
+if [ -x "$(command -v claude)" ]; then
+	echo "Setting up Claude Code plugins"
+	claude plugin marketplace add "$PWD/claude-plugins"
+	claude plugin install ts7-lsp@jonaz-dotfiles --scope user
+	# Fails when already disabled.
+	claude plugin disable typescript-lsp@claude-plugins-official --scope user || true
+else
+	echo "claude not found, skipping Claude Code plugins"
+fi
 
 echo "Installing plugins into vim"
 nvim +PlugInstall +qall

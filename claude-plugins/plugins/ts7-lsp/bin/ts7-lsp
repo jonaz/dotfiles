@@ -1,0 +1,146 @@
+#!/usr/bin/env -S python3 -I
+"""TypeScript language server for Claude Code that also works on TypeScript 7.
+
+TypeScript 7 (the native compiler) ships no lib/tsserver.js, so
+typescript-language-server, what the official typescript-lsp plugin runs,
+silently falls back to another TypeScript and reports errors that are not
+there. Like nvim/lua/config.lua in the same repo, this runs the project's own
+`tsc --lsp --stdio` when the workspace (or a directory right under it, such
+as a ui/ next to the backend) has a TypeScript without tsserver.js, and
+typescript-language-server --stdio otherwise.
+
+tsc --lsp only answers pull diagnostics (textDocument/diagnostic) and never
+sends publishDiagnostics. So between Claude Code and tsc this script asks for
+a file's diagnostics after each didOpen/didChange (debounced) and on the
+server's workspace/diagnostic/refresh, and passes them on as
+publishDiagnostics. Everything else is forwarded unchanged.
+
+Part of the ts7-lsp plugin (claude-plugins/ in github.com/jonaz/dotfiles);
+`install` links it to ~/bin, where the plugin runs it from PATH.
+"""
+import json
+import os
+import subprocess
+import sys
+import threading
+
+
+def ts7_tsc(root):
+    """The TS 7 tsc at root or one directory below it, else None."""
+    candidates = [root] + sorted(
+        os.path.join(root, d) for d in os.listdir(root)
+        if not d.startswith(".") and d != "node_modules" and os.path.isdir(os.path.join(root, d)))
+    for d in candidates:
+        tsc = os.path.join(d, "node_modules", ".bin", "tsc")
+        if os.access(tsc, os.X_OK) and not os.path.exists(os.path.join(d, "node_modules", "typescript", "lib", "tsserver.js")):
+            return tsc
+    return None
+
+
+def read_msg(stream):
+    headers = {}
+    while True:
+        line = stream.readline()
+        if not line:
+            return None
+        line = line.strip()
+        if not line:
+            break
+        k, _, v = line.decode().partition(":")
+        headers[k.strip().lower()] = v.strip()
+    return json.loads(stream.read(int(headers["content-length"])))
+
+
+def write_msg(stream, lock, msg):
+    body = json.dumps(msg).encode()
+    with lock:
+        stream.write(b"Content-Length: %d\r\n\r\n" % len(body) + body)
+        stream.flush()
+
+
+def main():
+    tsc = ts7_tsc(os.getcwd())
+    if tsc is None:
+        os.execvp("typescript-language-server", ["typescript-language-server", "--stdio"])
+
+    server = subprocess.Popen([tsc, "--lsp", "--stdio"], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+    to_client, to_server = threading.Lock(), threading.Lock()
+    client_out, client_in = sys.stdout.buffer, sys.stdin.buffer
+    pending = {}  # our request id -> uri
+    timers = {}  # uri -> debounce timer
+    open_docs = set()
+    state = threading.Lock()
+    next_id = [0]
+
+    def pull(uri):
+        with state:
+            timers.pop(uri, None)
+            if uri not in open_docs:
+                return
+            next_id[0] += 1
+            rid = "ts7-lsp-%d" % next_id[0]
+            pending[rid] = uri
+        write_msg(server.stdin, to_server, {"jsonrpc": "2.0", "id": rid, "method": "textDocument/diagnostic",
+                                            "params": {"textDocument": {"uri": uri}}})
+
+    def schedule(uri, delay):
+        with state:
+            if uri in timers:
+                timers[uri].cancel()
+            t = threading.Timer(delay, pull, (uri,))
+            timers[uri] = t
+        t.start()
+
+    def publish(uri, diagnostics):
+        write_msg(client_out, to_client, {"jsonrpc": "2.0", "method": "textDocument/publishDiagnostics",
+                                          "params": {"uri": uri, "diagnostics": diagnostics}})
+
+    def from_server():
+        while True:
+            msg = read_msg(server.stdout)
+            if msg is None:
+                os._exit(0)
+            rid = msg.get("id")
+            if isinstance(rid, str) and rid in pending and "method" not in msg:
+                with state:
+                    uri = pending.pop(rid)
+                result = msg.get("result") or {}
+                # An "unchanged" report keeps what was published last.
+                if result.get("kind", "full") == "full":
+                    publish(uri, result.get("items", []))
+                continue
+            if msg.get("method") == "workspace/diagnostic/refresh":
+                write_msg(server.stdin, to_server, {"jsonrpc": "2.0", "id": rid, "result": None})
+                with state:
+                    docs = list(open_docs)
+                for uri in docs:
+                    schedule(uri, 0.2)
+                continue
+            write_msg(client_out, to_client, msg)
+
+    threading.Thread(target=from_server, daemon=True).start()
+
+    while True:
+        msg = read_msg(client_in)
+        if msg is None:
+            server.terminate()
+            return
+        write_msg(server.stdin, to_server, msg)
+        method = msg.get("method")
+        if method in ("textDocument/didOpen", "textDocument/didChange", "textDocument/didSave"):
+            uri = msg["params"]["textDocument"]["uri"]
+            with state:
+                open_docs.add(uri)
+            schedule(uri, 0.1 if method == "textDocument/didOpen" else 0.4)
+        elif method == "textDocument/didClose":
+            uri = msg["params"]["textDocument"]["uri"]
+            with state:
+                open_docs.discard(uri)
+            publish(uri, [])
+        elif method == "exit":
+            server.wait(timeout=5)
+            return
+
+
+if __name__ == "__main__":
+    main()
