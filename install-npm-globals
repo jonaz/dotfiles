@@ -1,0 +1,17 @@
+#!/bin/bash
+set -e
+
+# Language servers from npm, where the distribution has none or too old ones (Ubuntu; Arch gets
+# them from pacman in install). Run by install-ubuntu and by update, so each run gets the
+# latest. With fnm, npm -g installs into the active Node version, so running this again also
+# brings them back after switching to a new one.
+# typescript is the global fallback for typescript-language-server, which nvim's ts_ls and
+# Claude Code's ts7-lsp run outside TypeScript 7 projects. It stays on 6: TypeScript 7 has no
+# lib/tsserver.js, which typescript-language-server needs (Arch's package is 6 too).
+echo "npm: installing/updating language servers"
+npm i -g \
+	typescript@6 \
+	typescript-language-server@latest \
+	vim-language-server@latest \
+	bash-language-server@latest \
+	@ansible/ansible-language-server@latest

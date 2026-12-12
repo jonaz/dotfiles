@@ -32,6 +32,7 @@ if [[ "$DIST" == *"Ubuntu"* ]]; then
 	sudo apt update && sudo apt upgrade
 	sudo snap refresh
 	./install-go
+	./install-npm-globals
 fi
 
 echo "Done"

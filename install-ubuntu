@@ -1,10 +1,6 @@
 #!/bin/bash
 
-echo "ubuntu: installing some LSPs"
-npm i -g typescript typescript-language-server
-npm i -g vim-language-server
-npm i -g bash-language-server
-npm i -g @ansible/ansible-language-server
+./install-npm-globals
 
 
 sudo apt install -y php8.3 \
@@ -40,7 +36,7 @@ protobuf-compiler
 
 sudo snap install --classic pyright
 
-/install-go
+./install-go
 
 
 # mkdir -p "$HOME/.lua-language-server"
