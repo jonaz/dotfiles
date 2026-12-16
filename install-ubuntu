@@ -3,6 +3,24 @@
 ./install-npm-globals
 
 
+# PHP comes from deb.sury.org, which replaced ppa:ondrej/php.
+# Same steps as https://packages.sury.org/php/README.txt
+if [ ! -f /etc/apt/sources.list.d/php.sources ]; then
+	sudo apt install -y ca-certificates curl
+	curl -sSLo /tmp/debsuryorg-archive-keyring.deb https://packages.sury.org/debsuryorg-archive-keyring.deb
+	sudo dpkg -i /tmp/debsuryorg-archive-keyring.deb
+	rm -f /tmp/debsuryorg-archive-keyring.deb
+	sudo rm -f /etc/apt/sources.list.d/php.list
+	sudo tee /etc/apt/sources.list.d/php.sources > /dev/null <<EOF
+Types: deb
+URIs: https://packages.sury.org/php/
+Suites: $(. /etc/os-release && echo "$VERSION_CODENAME")
+Components: main
+Signed-By: /usr/share/keyrings/debsuryorg-archive-keyring.gpg
+EOF
+	sudo apt update
+fi
+
 sudo apt install -y php8.3 \
 php8.3-gettext \
 php8.3-gd \
@@ -26,15 +44,53 @@ php8.4-yaml \
 php8.4-xdebug \
 php8.4-mbstring \
 build-essential \
-curl git xclip \
-cargo \
+curl git xclip jq \
+rustup \
 clangd \
 shellcheck \
 ripgrep \
 libssl-dev \
 protobuf-compiler
 
+# apt's rustup only ships the proxies; the cargo installs in ./install need a toolchain.
+rustup default stable
+
+# sway and the tools its config and scripts call.
+# i3-wm: i3-sensible-terminal and i3-nagbar. imagemagick: mogrify in swayFuzzy.
+sudo apt install -y sway \
+waybar \
+wofi \
+rofi \
+swaylock \
+swayidle \
+swaybg \
+mako-notifier \
+grim \
+slurp \
+grimshot \
+wl-clipboard \
+cliphist \
+xdg-desktop-portal-wlr \
+i3-wm \
+imagemagick \
+network-manager-gnome \
+pulseaudio-utils \
+pavucontrol
+
+# build deps for the cargo installs in ./install: alacritty and satty (gtk4/libadwaita)
+sudo apt install -y cmake \
+pkg-config \
+libfontconfig1-dev \
+libfreetype-dev \
+libxcb-xfixes0-dev \
+libxkbcommon-dev \
+libgtk-4-dev \
+libadwaita-1-dev \
+libepoxy-dev
+
 sudo snap install --classic pyright
+# apt's neovim is too old for nvim/lua/config.lua (vim.lsp.config needs 0.11+)
+sudo snap install --classic nvim
 
 ./install-go
 
