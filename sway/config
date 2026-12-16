@@ -261,10 +261,9 @@ exec google-chrome-stable
 exec --no-startup-id nm-applet
 
 
-bar {
-	font pango:Hack 9
-	swaybar_command ~/.config/sway/scripts/waybar.sh
-}
+# No bar {} block: swaybar_command is run without a shell, so it can not take a
+# path under ~. The script restarts waybar on every reload.
+exec_always ~/.config/sway/scripts/waybar.sh
 
 # exec --no-startup-id /usr/libexec/xdg-desktop-portal-wlr
 # exec --no-startup-id systemctl --user import-environment DISPLAY WAYLAND_DISPLAY SWAYSOCK
