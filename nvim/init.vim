@@ -97,10 +97,6 @@ set number
 set scrolloff=5
 set noswapfile
 set tagfunc=v:lua.vim.lsp.tagfunc
-" nvim 0.13 made <C-LeftMouse> toggle a multicursor; swap it with g<LeftMouse>
-" so ctrl-click jumps to definition again and g-click places a multicursor
-nnoremap <C-LeftMouse> g<LeftMouse>
-nnoremap g<LeftMouse> <C-LeftMouse>
 
 " neovim natively support system clipboard
 set clipboard+=unnamedplus
