@@ -71,7 +71,7 @@ wl-clipboard \
 xdg-desktop-portal-wlr \
 i3-wm \
 imagemagick \
-network-manager-gnome \
+network-manager-applet \
 pulseaudio-utils \
 pavucontrol
 
