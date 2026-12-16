@@ -94,6 +94,11 @@ sudo snap install --classic nvim
 
 ./install-go
 
+# Your own packages (optional).
+if [ -x ./install-ubuntu-local ]; then
+	./install-ubuntu-local
+fi
+
 
 # mkdir -p "$HOME/.lua-language-server"
 # curl -s -L https://github.com/LuaLS/lua-language-server/releases/download/3.6.18/lua-language-server-3.6.18-linux-x64.tar.gz | tar xvz -C "$HOME/.lua-language-server"

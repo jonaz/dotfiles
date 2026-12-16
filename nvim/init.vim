@@ -68,6 +68,9 @@ Plug 'MunifTanjim/nui.nvim'
 " nvim-dbee with post-install hook to build the Go binary
 Plug 'kndndrj/nvim-dbee', { 'do': ':lua require(\"dbee\").install(\"go\")' }
 
+" your own plugins (optional): nvim/local-plugins.vim
+runtime local-plugins.vim
+
 call plug#end()
 let mapleader = ','
 
@@ -364,3 +367,6 @@ let g:VM_default_mappings = 0
 " hi Error cterm=bold,reverse ctermfg=23 ctermbg=203 gui=bold,reverse guifg=#002b36 guibg=#dc322f
 " hi def link LeapLabel IncSearch
 " hi def link FlashLabel WildMenu
+
+" your own settings (optional), loaded last: nvim/local.vim
+runtime local.vim

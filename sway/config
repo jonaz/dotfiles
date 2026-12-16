@@ -55,7 +55,7 @@ for_window [app_id="^launcher$"] floating enable, border none, resize set width 
 
 #autostart
 exec wl-paste --primary --watch cliphist store
-bindsym Control+Mod1+h exec cliphist list | wofi -S dmenu | cliphist decode | wl-copy
+bindsym Control+Mod1+h exec cliphist list | ~/.config/sway/scripts/wofi.sh -S dmenu | cliphist decode | wl-copy
 
 
 # TEMPORÄR FELSÖKNING - Radera/kommentera ut ditt vanliga block
@@ -251,7 +251,7 @@ bindsym $mod+z scratchpad show
 bindsym Mod1+Shift+p exec gnome-control-center
 
 #desktop background
-exec --no-startup-id swaybg --color '#002b36'
+output * bg #002b36 solid_color
 
 
 #autostart
@@ -263,7 +263,7 @@ exec --no-startup-id nm-applet
 
 bar {
 	font pango:Hack 9
-	swaybar_command waybar
+	swaybar_command ~/.config/sway/scripts/waybar.sh
 }
 
 # exec --no-startup-id /usr/libexec/xdg-desktop-portal-wlr
@@ -274,3 +274,6 @@ exec --no-startup-id systemctl --user stop xdg-desktop-portal-wlr
 exec --no-startup-id systemctl --user stop xdg-desktop-portal
 exec --no-startup-id systemctl --user start xdg-desktop-portal
 
+# Your own settings (optional): colors, wallpaper, outputs, extra bindings.
+# Loaded last, so they override the ones above.
+include ~/.config/sway/config.d/*

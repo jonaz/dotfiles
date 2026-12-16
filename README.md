@@ -7,6 +7,22 @@ cd jonaz-dotfiles
 ./install
 ```
 
+### Local overrides
+
+The configs are a common base. Each one loads an optional file that the base
+never tracks, so a personal branch only adds files and never conflicts.
+
+| Config | Your file | Notes |
+| --- | --- | --- |
+| sway | `sway/config.d/*` | included last |
+| i3 | `~/.config/i3/config.d/*.conf` | included last |
+| alacritty | `alacritty/local.toml` | loaded after `base.toml`, also themes the launcher |
+| nvim | `nvim/local-plugins.vim`, `nvim/local.vim` | extra `Plug` lines; settings loaded last |
+| waybar | `waybar/local.css` | start it with `@import "style.css";` |
+| wofi | `wofi/local.css` | start it with `@import "style.css";` |
+| install | `install-local` | sourced, can use `lnk` |
+| install-ubuntu | `install-ubuntu-local` | executed |
+
 ### Common Vim commands
 
     :Gbrowse - Open file on github in browser
