@@ -1,0 +1,24 @@
+# Launcher window (sway/scripts/launcher.sh). Colors come from the normal
+# config, local.toml included; the settings below are loaded last and win.
+[general]
+import = [
+    "~/.config/alacritty/base.toml",
+    "~/.config/alacritty/local.toml",
+]
+
+# Fönsterinställningar
+[window]
+decorations = "none"
+opacity = 0.95
+
+[window.padding]
+x = 10
+y = 10
+
+# Typsnittsinställningar
+[font]
+size = 14.0
+
+[font.normal]
+family = "Hack Nerd Font"
+style = "Regular"

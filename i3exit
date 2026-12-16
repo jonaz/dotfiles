@@ -1,14 +1,27 @@
 #!/bin/sh
+# Shared by i3 and sway: sway sets SWAYSOCK.
 lock() {
-    i3lock
+    if [ -n "$SWAYSOCK" ]; then
+        swaylock -f
+    else
+        i3lock
+    fi
 }
 
 case "$1" in
     lock)
-        "$HOME"/bin/lockFuzzy
+        if [ -n "$SWAYSOCK" ]; then
+            "$HOME"/bin/swayFuzzy
+        else
+            "$HOME"/bin/lockFuzzy
+        fi
         ;;
     logout)
-        i3-msg exit
+        if [ -n "$SWAYSOCK" ]; then
+            swaymsg exit
+        else
+            i3-msg exit
+        fi
         ;;
     suspend)
         lock && systemctl suspend

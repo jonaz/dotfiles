@@ -229,4 +229,5 @@ exec --no-startup-id xautolock -corners 0-00 -time 3 -locker '~/bin/lockFuzzy' &
 # exec alacritty --class Alacritty,w2
 exec google-chrome-stable
 
-
+# Your own settings (optional), loaded last.
+include ~/.config/i3/config.d/*.conf

@@ -1,0 +1,10 @@
+#!/bin/sh
+# Släck skärmarna efter 5 min medan låst; swayidle dör när låset tas bort.
+swayidle -w \
+    timeout 300 'swaymsg "output * power off"' \
+    resume 'swaymsg "output * power on"' &
+IDLE_PID=$!
+
+~/bin/swayFuzzy
+
+kill "$IDLE_PID"
