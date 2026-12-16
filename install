@@ -132,8 +132,6 @@ lnk "claude-plugins/plugins/ts7-lsp/bin/ts7-lsp" "bin/ts7-lsp"
 mkdir -p ~/.config/environment.d
 lnk "sway" ".config/sway"
 lnk "waybar" ".config/waybar"
-lnk "wofi" ".config/wofi"
-lnk "xdg-desktop-portal-wlr" ".config/xdg-desktop-portal-wlr"
 lnk "environment.d/env_vars.conf" ".config/environment.d/env_vars.conf"
 lnk "swayFuzzy" "bin/swayFuzzy"
 lnk "swayLockAndPowerOff" "bin/swayLockAndPowerOff"

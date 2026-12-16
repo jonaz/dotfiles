@@ -59,7 +59,6 @@ rustup default stable
 # i3-wm: i3-sensible-terminal and i3-nagbar. imagemagick: mogrify in swayFuzzy.
 sudo apt install -y sway \
 waybar \
-wofi \
 rofi \
 swaylock \
 swayidle \
@@ -69,7 +68,6 @@ grim \
 slurp \
 grimshot \
 wl-clipboard \
-cliphist \
 xdg-desktop-portal-wlr \
 i3-wm \
 imagemagick \

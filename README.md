@@ -19,7 +19,6 @@ never tracks, so a personal branch only adds files and never conflicts.
 | alacritty | `alacritty/local.toml` | loaded after `base.toml`, also themes the launcher |
 | nvim | `nvim/local-plugins.vim`, `nvim/local.vim` | extra `Plug` lines; settings loaded last |
 | waybar | `waybar/local.css` | start it with `@import "style.css";` |
-| wofi | `wofi/local.css` | start it with `@import "style.css";` |
 | install | `install-local` | sourced, can use `lnk` |
 | install-ubuntu | `install-ubuntu-local` | executed |
 

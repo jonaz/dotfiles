@@ -41,7 +41,6 @@ bindsym $mod+Shift+q kill
 #bindsym $mod+d exec dmenu_run
 #bindsym $mod+d exec --no-startup-id j4-dmenu-desktop --dmenu="dmenu -i -fn 'DejaVu Sans-10' -l 20"
 
-# bindsym $mod+d exec --no-startup-id i3-dmenu-desktop --dmenu="wofi -dmenu -i"
 
 #bindsym $mod+space exec --no-startup-id rofi -show run -fn 'Hack 13'"
 # There also is the (new) i3-dmenu-desktop which only displays applications
@@ -53,9 +52,8 @@ bindsym $mod+d exec ~/.cargo/bin/alacritty --class 'launcher' --config-file ~/.c
 
 for_window [app_id="^launcher$"] floating enable, border none, resize set width 25 ppt height 40 ppt, move position center
 
-#autostart
-exec wl-paste --primary --watch cliphist store
-bindsym Control+Mod1+h exec cliphist list | ~/.config/sway/scripts/wofi.sh -S dmenu | cliphist decode | wl-copy
+# clipboard history
+bindsym Control+Mod1+h exec ~/.cargo/bin/clipcat-menu
 
 
 # TEMPORÄR FELSÖKNING - Radera/kommentera ut ditt vanliga block
@@ -267,7 +265,9 @@ exec_always ~/.config/sway/scripts/waybar.sh
 
 # exec --no-startup-id /usr/libexec/xdg-desktop-portal-wlr
 # exec --no-startup-id systemctl --user import-environment DISPLAY WAYLAND_DISPLAY SWAYSOCK
-exec --no-startup-id dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP SWAYSOCK
+# clipcatd is a systemd user service that starts before sway, without a display,
+# so restart it once the environment is exported.
+exec --no-startup-id dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP SWAYSOCK && systemctl --user restart clipcatd
 # Stoppa och starta om portalerna för att tvinga dem att läsa den nya miljön
 exec --no-startup-id systemctl --user stop xdg-desktop-portal-wlr
 exec --no-startup-id systemctl --user stop xdg-desktop-portal
