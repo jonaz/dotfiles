@@ -1,0 +1,82 @@
+{
+    // === Generella inställningar ===
+    "layer": "top",
+    "position": "bottom",
+    "height": 30,
+    "spacing": 2,
+
+    // === Modul-layout ===
+    "modules-left": ["sway/workspaces", "sway/mode", ],
+    "modules-center": ["sway/window"],
+    "modules-right": ["pulseaudio", "network", "cpu", "memory", "battery", "clock", "tray"],
+
+    // === Modul-konfiguration ===
+    "sway/workspaces": {
+        "disable-scroll": false,
+		"enable-bar-scroll": true,
+        "all-outputs": false,
+		"on-scroll-up": "nop",
+		"on-scroll-down": "nop",
+		"scroll-step": 0.1,
+		"smooth-scrolling-threshold":2.0,
+        "format": "{name}"
+    },
+    "sway/mode": {
+        "format": "<span style=\"italic\">{}</span>"
+    },
+    "sway/window": {
+        "max-length": 50
+    },
+    "tray": {
+        "icon-size": 18,
+        "spacing": 20
+    },
+    "clock": {
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "format-alt": "  {:%Y-%m-%d}",
+        "format": " {:%H:%M:%S}"
+    },
+    "cpu": {
+        "format": " {usage}%",
+        "tooltip": true,
+        "on-click": "~/.cargo/bin/alacritty -e btm"
+    },
+    "memory": {
+        "format": "🐏 {}%",
+        "on-click": "~/.cargo/bin/alacritty -e btm"
+    },
+    "network": {
+        "format-wifi": "  {essid} ({signalStrength}%)",
+        "format-ethernet": "  {ifname}",
+        "format-disconnected": "⚠  Disconnected",
+        "tooltip-format": "{ifname} via {gwaddr} ",
+        "on-click": "~/.cargo/bin/alacritty -e nmtui"
+    },
+    "pulseaudio": {
+        "scroll-step": 1,
+        "format": "{icon}  {volume}%",
+        "format-bluetooth": "{icon}  {volume}%",
+        "format-muted": " Muted",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": ["", ""]
+        },
+        "on-click": "pavucontrol"
+    },
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": "⚡{capacity}%",
+        "format-plugged": " {capacity}%",
+        "format-alt": "{time} {icon}",
+        "format-icons": ["", "", "", "", ""]
+    },
+}

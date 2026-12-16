@@ -1,0 +1,39 @@
+window {
+margin: 0px;
+border: 1px solid #586e75;
+background-color: #002b36;
+}
+
+#input {
+margin: 5px;
+border: none;
+color: #93a1a1;
+background-color: #073642;
+}
+
+#inner-box {
+margin: 5px;
+border: none;
+background-color: #002b36;
+}
+
+#outer-box {
+margin: 5px;
+border: none;
+background-color: #002b36;
+}
+
+#scroll {
+margin: 0px;
+border: none;
+}
+
+#text {
+margin: 5px;
+border: none;
+color: #93a1a1;
+}
+
+#entry:selected {
+background-color: #073642;
+}

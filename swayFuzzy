@@ -1,0 +1,17 @@
+#!/bin/sh -e
+
+[ -e ~/.lockFuzzy-running ] && exit 0
+
+# Take a screenshot
+grimshot save screen /tmp/screen_locked.png
+
+# Pixellate it 10x
+mogrify -scale 10% -scale 1000% /tmp/screen_locked.png
+
+echo "`date  +"%Y-%m-%dT%H:%M:%S"` LOCKED" >> /var/log/i3lock || true
+
+touch ~/.lockFuzzy-running
+swaylock -n -i /tmp/screen_locked.png
+rm ~/.lockFuzzy-running
+
+echo "`date  +"%Y-%m-%dT%H:%M:%S"` UNLOCKED" >> /var/log/i3lock || true

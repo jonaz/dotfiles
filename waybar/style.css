@@ -1,0 +1,110 @@
+/* =================================================================
+ * Solarized Dark Theme for Waybar
+ * ================================================================= */
+
+/* ----- Globala stilar ----- */
+* {
+    border: none;
+    border-radius: 0;
+    /* Byt ut 'FiraCode Nerd Font' mot ditt valda Nerd Font */
+    font-family: "Hack Nerd Font", "Font Awesome 6 Free";
+    font-size: 14px;
+    min-height: 0;
+}
+
+/* ----- Huvudfältet ----- */
+#waybar {
+    background-color: #002b36; /* bg */
+    color: #93a1a1; /* fg */
+    border-bottom: 2px solid #073642; /* bg1 */
+}
+
+/* ----- Moduler ----- */
+#workspaces,
+#mode,
+#clock,
+#battery,
+#cpu,
+#memory,
+#network,
+#pulseaudio,
+#tray,
+#window {
+    padding: 0 10px;
+    margin: 0 4px;
+    color: #839496; /* fg1 */
+}
+
+/* ----- Specifika moduler ----- */
+#workspaces button {
+    padding: 0 5px;
+    background-color: transparent;
+    color: #586e75; /* grey */
+}
+
+#workspaces button:hover {
+    box-shadow: inherit;
+    text-shadow: inherit;
+    background-color: #073642; /* bg2 */
+}
+
+#workspaces button.focused {
+    background-color: #586e75; /* bg3 */
+    color: #fdf6e3;
+}
+
+#workspaces button.urgent {
+    background-color: #dc322f; /* red */
+    color: #002b36;
+}
+
+#mode {
+    background-color: #d33682; /* purple */
+    color: #002b36;
+    font-weight: bold;
+}
+
+/* ----- Statusfärger ----- */
+#clock, #battery, #cpu, #memory, #network, #pulseaudio {
+    background-color: #073642; /* bg1 */
+}
+
+#network.disconnected {
+    background-color: #dc322f; /* red */
+}
+
+#pulseaudio.muted {
+    background-color: #586e75;
+    color: #002b36;
+}
+
+#battery.charging, #battery.plugged {
+    background-color: #859900; /* green */
+    color: #002b36;
+}
+
+#battery.warning:not(.charging) {
+    background-color: #b58900; /* yellow */
+    color: #002b36;
+}
+
+#battery.critical:not(.charging) {
+    background-color: #dc322f; /* red */
+    color: #002b36;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+@keyframes blink {
+    to {
+        background-color: #586e75;
+        color: #93a1a1;
+    }
+}
+#custom-scroll {
+    background-color: transparent;
+    color: transparent;
+}

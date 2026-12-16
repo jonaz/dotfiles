@@ -63,6 +63,9 @@ cargo install fnm
 cargo install phpantom_lsp
 cargo install --git https://github.com/xrelkd/clipcat clipcatd clipcatctl clipcat-menu
 cargo install --locked tree-sitter-cli
+cargo install alacritty # sway/config starts ~/.cargo/bin/alacritty
+cargo install --locked bottom # btm, opened from waybar
+cargo install --locked satty # screenshot annotation, used by sway/scripts/screenshot.sh
 
 echo "setting up ssh-agent systemd user service"
 mkdir -p "$HOME/.config/systemd/user"
@@ -124,6 +127,16 @@ lnk "alacritty" ".config/alacritty"
 lnk "i3exit" "bin/i3exit"
 lnk "clipcat" ".config/clipcat"
 lnk "claude-plugins/plugins/ts7-lsp/bin/ts7-lsp" "bin/ts7-lsp"
+
+# sway
+mkdir -p ~/.config/environment.d
+lnk "sway" ".config/sway"
+lnk "waybar" ".config/waybar"
+lnk "wofi" ".config/wofi"
+lnk "xdg-desktop-portal-wlr" ".config/xdg-desktop-portal-wlr"
+lnk "environment.d/env_vars.conf" ".config/environment.d/env_vars.conf"
+lnk "swayFuzzy" "bin/swayFuzzy"
+lnk "swayLockAndPowerOff" "bin/swayLockAndPowerOff"
 
 # ts7-lsp replaces typescript-lsp: it also works on TypeScript 7 (see claude-plugins/README.md).
 # Loaded in place from this checkout, so a git pull updates it at the next session start.
