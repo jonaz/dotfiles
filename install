@@ -58,6 +58,14 @@ i typescript-language-server # ts7-lsp falls back to it outside TypeScript 7 pro
 i lua-language-server
 i rust
 
+# sway and the tools its config and scripts call, as in install-ubuntu.
+# imagemagick: mogrify in swayFuzzy. libpulse: pactl for the volume keys.
+i sway swaybg swayidle swaylock waybar xorg-xwayland
+i grim slurp wl-clipboard xdg-desktop-portal-wlr
+i imagemagick jq rofi network-manager-applet libpulse pavucontrol
+# build deps for the cargo installs below: alacritty and satty (gtk4/libadwaita)
+i cmake pkgconf fontconfig freetype2 libxkbcommon gtk4 libadwaita libepoxy
+
 echo "Install stuff with cargo"
 cargo install cargo-update # update all with cargo install-update -a
 cargo install git-delta
