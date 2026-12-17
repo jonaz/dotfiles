@@ -1,17 +1,26 @@
 #!/bin/sh -e
+# Lock sway, showing a pixelated screenshot of each screen on that screen.
 
 [ -e ~/.lockFuzzy-running ] && exit 0
 
-# Take a screenshot
-grimshot save screen /tmp/screen_locked.png
+dir=$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/swayFuzzy-XXXXXX")
+trap 'rm -rf "$dir"' EXIT
 
-# Pixellate it 10x
-mogrify -scale 10% -scale 1000% /tmp/screen_locked.png
+# One screenshot per screen: given one image, swaylock would crop the
+# whole desktop to fit each screen.
+set --
+for output in $(swaymsg -t get_outputs -r | jq -r '.[] | select(.active).name'); do
+	grim -o "$output" "$dir/$output.png"
+	# Pixellate it 10x
+	mogrify -scale 10% -scale 1000% "$dir/$output.png"
+	set -- "$@" -i "$output:$dir/$output.png"
+done
 
-echo "`date  +"%Y-%m-%dT%H:%M:%S"` LOCKED" >> /var/log/i3lock || true
+echo "$(date +"%Y-%m-%dT%H:%M:%S") LOCKED" >> /var/log/i3lock || true
 
 touch ~/.lockFuzzy-running
-swaylock -n -i /tmp/screen_locked.png
-rm ~/.lockFuzzy-running
+# Also when swaylock fails: a stale file would stop every later lock.
+trap 'rm -rf "$dir" ~/.lockFuzzy-running' EXIT
+swaylock "$@"
 
-echo "`date  +"%Y-%m-%dT%H:%M:%S"` UNLOCKED" >> /var/log/i3lock || true
+echo "$(date +"%Y-%m-%dT%H:%M:%S") UNLOCKED" >> /var/log/i3lock || true
