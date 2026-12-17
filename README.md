@@ -27,7 +27,6 @@ named like the base file it adds to or replaces:
 | Config | Your file in `local/` | Notes |
 | --- | --- | --- |
 | sway | `sway/config.d/*` | included last |
-| i3 | `i3/config.d/*.conf` | included last |
 | alacritty | `alacritty/alacritty.toml` | loaded after `base.toml`, also themes the launcher |
 | nvim | `nvim/plugins.vim`, `nvim/init.vim` | extra `Plug` lines; settings loaded last |
 | waybar | `waybar/style.css` | in place of `style.css`; to extend it, start with `@import "../../waybar/style.css";` |

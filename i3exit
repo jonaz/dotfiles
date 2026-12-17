@@ -1,27 +1,16 @@
 #!/bin/sh
-# Shared by i3 and sway: sway sets SWAYSOCK.
+# The sway power menu ($mode_system in sway/config). Named i3exit from the
+# i3 days: renaming it would break the keys until ./install links it again.
 lock() {
-    if [ -n "$SWAYSOCK" ]; then
-        swaylock -f
-    else
-        i3lock
-    fi
+    swaylock -f
 }
 
 case "$1" in
     lock)
-        if [ -n "$SWAYSOCK" ]; then
-            "$HOME"/bin/swayFuzzy
-        else
-            "$HOME"/bin/lockFuzzy
-        fi
+        "$HOME"/bin/swayFuzzy
         ;;
     logout)
-        if [ -n "$SWAYSOCK" ]; then
-            swaymsg exit
-        else
-            i3-msg exit
-        fi
+        swaymsg exit
         ;;
     suspend)
         lock && systemctl suspend

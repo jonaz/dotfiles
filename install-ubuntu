@@ -56,7 +56,7 @@ protobuf-compiler
 rustup default stable
 
 # sway and the tools its config and scripts call.
-# i3-wm: i3-sensible-terminal and i3-nagbar. imagemagick: mogrify in swayFuzzy.
+# imagemagick: mogrify in swayFuzzy.
 sudo apt install -y sway \
 waybar \
 rofi \
@@ -69,7 +69,6 @@ slurp \
 grimshot \
 wl-clipboard \
 xdg-desktop-portal-wlr \
-i3-wm \
 imagemagick \
 network-manager-applet \
 pulseaudio-utils \
