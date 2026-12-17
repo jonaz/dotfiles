@@ -16,9 +16,3 @@ fi
 # Without local/ the link dangles and every override is skipped.
 mkdir -p "$HOME/.config"
 ln -snf "$PWD/local" "$HOME/.config/dotfiles-local"
-
-if ! ./migrate-local --check >/dev/null; then
-	echo "Overrides in their old places, still loaded for now:"
-	./migrate-local --check || true
-	echo "Run ./migrate-local to move them into local/."
-fi

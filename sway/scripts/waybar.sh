@@ -5,20 +5,14 @@
 #                              To extend the base, start it with:
 #                              @import "../../waybar/style.css";
 #   local/waybar/config.jsonc  in place of config.jsonc
-# waybar/local.css and waybar/config.local.jsonc are the old places, used until
-# ./migrate-local moves them. local/ wins when both exist.
 base="$HOME/.config/waybar"
 own="$HOME/.config/dotfiles-local/waybar"
 
 style="$base/style.css"
-for f in "$base/local.css" "$own/style.css"; do
-	[ -f "$f" ] && style="$f"
-done
+[ -f "$own/style.css" ] && style="$own/style.css"
 
 set --
-for f in "$base/config.local.jsonc" "$own/config.jsonc"; do
-	[ -f "$f" ] && set -- -c "$f"
-done
+[ -f "$own/config.jsonc" ] && set -- -c "$own/config.jsonc"
 
 pkill -x -u "$(id -u)" waybar
 exec waybar "$@" -s "$style"

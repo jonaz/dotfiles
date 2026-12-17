@@ -37,18 +37,6 @@ named like the base file it adds to or replaces:
 Anything else you need, such as scripts your configs call, can live in `local/`
 too: refer to it as `~/.config/dotfiles-local/...`.
 
-**Moving from the old places.** Overrides used to sit inside this repo
-(`sway/config.d/`, `alacritty/local.toml`, `nvim/local*.vim`, `waybar/local.css`,
-`install-local`, `install-ubuntu-local`). They are still loaded for now, but
-`install` and `update` list them. `./migrate-local` moves them into `local/` and
-makes it a git repo; then add your remote and push. If you had committed them on
-a personal branch, commit their removal there.
-
-**Autostarted apps are yours now.** sway no longer starts the two alacritty
-windows (`--class w1`, `w2`) and Chrome, since an override can add an `exec`
-but not remove one. To keep them, put the `exec` lines from the `#autostart`
-comment in `sway/config` into `local/sway/config.d/`.
-
 ### Common Vim commands
 
     :Gbrowse - Open file on github in browser

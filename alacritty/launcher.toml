@@ -1,10 +1,9 @@
 # Launcher window (sway/scripts/launcher.sh). Colors come from the normal
-# config, your local/alacritty/alacritty.toml included (alacritty/local.toml is
-# its old place); the settings below are loaded last and win.
+# config, your local/alacritty/alacritty.toml included; the settings below are
+# loaded last and win.
 [general]
 import = [
     "~/.config/alacritty/base.toml",
-    "~/.config/alacritty/local.toml",
     "~/.config/dotfiles-local/alacritty/alacritty.toml",
 ]
 

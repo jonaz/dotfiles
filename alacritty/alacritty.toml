@@ -1,10 +1,8 @@
 # Settings live in base.toml. Put your own in local/alacritty/alacritty.toml
 # (optional, see README.md): it is loaded after base.toml, so it wins.
-# alacritty/local.toml is the old place, still loaded until ./migrate-local
-# moves it. Missing imports are skipped.
+# Missing imports are skipped.
 [general]
 import = [
     "~/.config/alacritty/base.toml",
-    "~/.config/alacritty/local.toml",
     "~/.config/dotfiles-local/alacritty/alacritty.toml",
 ]

@@ -92,11 +92,8 @@ sudo snap install --classic nvim
 ./install-go
 
 # Your own packages (optional): local/install-ubuntu, see README.md.
-# ./install-ubuntu-local is the old place, run until ./migrate-local moves it.
 if [ -x ./local/install-ubuntu ]; then
 	./local/install-ubuntu
-elif [ -x ./install-ubuntu-local ]; then
-	./install-ubuntu-local
 fi
 
 

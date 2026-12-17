@@ -69,8 +69,6 @@ Plug 'MunifTanjim/nui.nvim'
 Plug 'kndndrj/nvim-dbee', { 'do': ':lua require(\"dbee\").install(\"go\")' }
 
 " your own plugins (optional): local/nvim/plugins.vim, see README.md
-" (nvim/local-plugins.vim is the old place, loaded until ./migrate-local)
-runtime local-plugins.vim
 if filereadable(expand('~/.config/dotfiles-local/nvim/plugins.vim'))
   source ~/.config/dotfiles-local/nvim/plugins.vim
 endif
@@ -369,8 +367,6 @@ let g:VM_default_mappings = 0
 " hi def link FlashLabel WildMenu
 
 " your own settings (optional), loaded last: local/nvim/init.vim
-" (nvim/local.vim is the old place, loaded until ./migrate-local)
-runtime local.vim
 if filereadable(expand('~/.config/dotfiles-local/nvim/init.vim'))
   source ~/.config/dotfiles-local/nvim/init.vim
 endif

@@ -160,11 +160,8 @@ fi
 
 # Your own installs and links (optional): local/install, see README.md.
 # Sourced from this directory, so lnk, content and i work: lnk "local/x" ".x".
-# ./install-local is the old place, sourced until ./migrate-local moves it.
 if [ -f ./local/install ]; then
 	. ./local/install
-elif [ -f ./install-local ]; then
-	. ./install-local
 fi
 
 ./common
