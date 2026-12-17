@@ -253,9 +253,11 @@ output * bg #002b36 solid_color
 
 
 #autostart
-exec ~/.cargo/bin/alacritty --class w1
-exec ~/.cargo/bin/alacritty --class w2
-exec google-chrome-stable
+# Apps to start are your own choice: an include can add an exec but not take
+# one away, so put them in local/sway/config.d/ (see README.md), for example:
+#   exec ~/.cargo/bin/alacritty --class w1   (w1, w2 are assigned to 1 and 2)
+#   exec ~/.cargo/bin/alacritty --class w2
+#   exec google-chrome-stable
 exec --no-startup-id nm-applet --indicator
 
 

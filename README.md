@@ -45,6 +45,11 @@ too: refer to it as `~/.config/dotfiles-local/...`.
 makes it a git repo; then add your remote and push. If you had committed them on
 a personal branch, commit their removal there.
 
+**Autostarted apps are yours now.** sway no longer starts the two alacritty
+windows (`--class w1`, `w2`) and Chrome, since an override can add an `exec`
+but not remove one. To keep them, put the `exec` lines from the `#autostart`
+comment in `sway/config` into `local/sway/config.d/`.
+
 ### Common Vim commands
 
     :Gbrowse - Open file on github in browser
