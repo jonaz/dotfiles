@@ -1,0 +1,24 @@
+#!/bin/bash
+# Set up local/, your own overrides repo (see "Local overrides" in README.md).
+# Run by install and update.
+set -e
+cd "$(dirname "$0")"
+
+if [ ! -e local ] && [ -n "$DOTFILES_LOCAL_REPO" ]; then
+	echo "Clone your overrides from $DOTFILES_LOCAL_REPO into local/"
+	git clone "$DOTFILES_LOCAL_REPO" local
+elif [ -e local/.git ] && git -C local rev-parse --abbrev-ref '@{upstream}' >/dev/null 2>&1; then
+	echo "Git pull in local/"
+	git -C local pull --autostash
+fi
+
+# The configs read local/ from here, wherever this repo is cloned.
+# Without local/ the link dangles and every override is skipped.
+mkdir -p "$HOME/.config"
+ln -snf "$PWD/local" "$HOME/.config/dotfiles-local"
+
+if ! ./migrate-local --check >/dev/null; then
+	echo "Overrides in their old places, still loaded for now:"
+	./migrate-local --check || true
+	echo "Run ./migrate-local to move them into local/."
+fi

@@ -256,7 +256,7 @@ output * bg #002b36 solid_color
 exec ~/.cargo/bin/alacritty --class w1
 exec ~/.cargo/bin/alacritty --class w2
 exec google-chrome-stable
-exec --no-startup-id nm-applet
+exec --no-startup-id nm-applet --indicator
 
 
 # No bar {} block: swaybar_command is run without a shell, so it can not take a
@@ -274,5 +274,8 @@ exec --no-startup-id systemctl --user stop xdg-desktop-portal
 exec --no-startup-id systemctl --user start xdg-desktop-portal
 
 # Your own settings (optional): colors, wallpaper, outputs, extra bindings.
-# Loaded last, so they override the ones above.
+# Loaded last, so they override the ones above. Put them in
+# local/sway/config.d/* (see README.md); sway/config.d/* is the old place,
+# still loaded until ./migrate-local moves it.
 include ~/.config/sway/config.d/*
+include ~/.config/dotfiles-local/sway/config.d/*

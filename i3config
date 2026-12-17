@@ -231,3 +231,4 @@ exec google-chrome-stable
 
 # Your own settings (optional), loaded last.
 include ~/.config/i3/config.d/*.conf
+include ~/.config/dotfiles-local/i3/config.d/*.conf

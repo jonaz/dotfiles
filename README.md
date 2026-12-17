@@ -9,18 +9,41 @@ cd jonaz-dotfiles
 
 ### Local overrides
 
-The configs are a common base. Each one loads an optional file that the base
-never tracks, so a personal branch only adds files and never conflicts.
+The configs are a common base. Your own tweaks go in `local/`: a separate git
+repo of your own, cloned into this one and ignored by it. It keeps its own
+history, can be private, and the base never conflicts with it. Everyone who
+shares these dotfiles has their own (or none).
 
-| Config | Your file | Notes |
+To use yours, set `DOTFILES_LOCAL_REPO` before `./install`, or clone it yourself:
+```
+DOTFILES_LOCAL_REPO=git@github.com:you/dotfiles-local.git ./install
+# or
+git clone git@github.com:you/dotfiles-local.git local
+```
+`install` and `update` clone or pull it and link it as `~/.config/dotfiles-local`,
+which is the path every config reads it from. Every file is optional, and
+named like the base file it adds to or replaces:
+
+| Config | Your file in `local/` | Notes |
 | --- | --- | --- |
 | sway | `sway/config.d/*` | included last |
-| i3 | `~/.config/i3/config.d/*.conf` | included last |
-| alacritty | `alacritty/local.toml` | loaded after `base.toml`, also themes the launcher |
-| nvim | `nvim/local-plugins.vim`, `nvim/local.vim` | extra `Plug` lines; settings loaded last |
-| waybar | `waybar/local.css` | start it with `@import "style.css";` |
-| install | `install-local` | sourced, can use `lnk` |
-| install-ubuntu | `install-ubuntu-local` | executed |
+| i3 | `i3/config.d/*.conf` | included last |
+| alacritty | `alacritty/alacritty.toml` | loaded after `base.toml`, also themes the launcher |
+| nvim | `nvim/plugins.vim`, `nvim/init.vim` | extra `Plug` lines; settings loaded last |
+| waybar | `waybar/style.css` | in place of `style.css`; to extend it, start with `@import "../../waybar/style.css";` |
+| waybar | `waybar/config.jsonc` | in place of `config.jsonc` |
+| install | `install` | sourced from this repo's root, can use `lnk "local/x" ".x"` |
+| install-ubuntu | `install-ubuntu` | executed |
+
+Anything else you need, such as scripts your configs call, can live in `local/`
+too: refer to it as `~/.config/dotfiles-local/...`.
+
+**Moving from the old places.** Overrides used to sit inside this repo
+(`sway/config.d/`, `alacritty/local.toml`, `nvim/local*.vim`, `waybar/local.css`,
+`install-local`, `install-ubuntu-local`). They are still loaded for now, but
+`install` and `update` list them. `./migrate-local` moves them into `local/` and
+makes it a git repo; then add your remote and push. If you had committed them on
+a personal branch, commit their removal there.
 
 ### Common Vim commands
 

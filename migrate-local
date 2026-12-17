@@ -1,0 +1,61 @@
+#!/bin/bash
+# Move local overrides from their old places in this repo into local/,
+# where each config now looks for them first (see README.md).
+#   ./migrate-local          move them
+#   ./migrate-local --check  only list them; exits 1 when there are any
+set -e
+cd "$(dirname "$0")"
+
+# old path in this repo : new path under local/
+MOVES=(
+	"sway/config.d:sway/config.d"
+	"alacritty/local.toml:alacritty/alacritty.toml"
+	"nvim/local-plugins.vim:nvim/plugins.vim"
+	"nvim/local.vim:nvim/init.vim"
+	"waybar/local.css:waybar/style.css"
+	"waybar/config.local.jsonc:waybar/config.jsonc"
+	"install-local:install"
+	"install-ubuntu-local:install-ubuntu"
+)
+
+found=0
+for m in "${MOVES[@]}"; do
+	old=${m%%:*}
+	new=local/${m#*:}
+	[ -e "$old" ] || continue
+	# An empty sway/config.d is not an override.
+	if [ -d "$old" ] && [ -z "$(ls -A "$old")" ]; then
+		continue
+	fi
+	found=1
+	if [ "$1" = "--check" ]; then
+		echo "  $old -> $new"
+		continue
+	fi
+	if [ -e "$new" ]; then
+		echo "skip $old: $new already exists, merge them by hand"
+		continue
+	fi
+	mkdir -p "$(dirname "$new")"
+	mv "$old" "$new"
+	echo "moved $old -> $new"
+	if [ -n "$(git ls-files -- "$old")" ]; then
+		echo "  $old was committed here: commit its removal on your branch"
+	fi
+	# The old local.css imported the base by a path relative to itself.
+	if [ "$new" = local/waybar/style.css ]; then
+		sed -i 's#@import "style.css"#@import "../../waybar/style.css"#' "$new"
+	fi
+done
+
+if [ "$1" = "--check" ]; then
+	exit $found
+fi
+if [ $found = 0 ]; then
+	echo "Nothing to move."
+fi
+if [ -d local ] && [ ! -e local/.git ]; then
+	git init -q local
+	echo "Made local/ a git repo. Commit your files there and add a remote:"
+	echo "  git -C local remote add origin <your repo> && git -C local push -u origin HEAD"
+fi

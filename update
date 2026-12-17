@@ -4,6 +4,9 @@ set -e
 echo "Git pull"
 git pull --autostash
 
+# Your own overrides repo in local/: clone or pull it, and link it.
+./sync-local
+
 echo "Update fzf"
 cd ~/.fzf/
 git pull

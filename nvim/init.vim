@@ -68,8 +68,12 @@ Plug 'MunifTanjim/nui.nvim'
 " nvim-dbee with post-install hook to build the Go binary
 Plug 'kndndrj/nvim-dbee', { 'do': ':lua require(\"dbee\").install(\"go\")' }
 
-" your own plugins (optional): nvim/local-plugins.vim
+" your own plugins (optional): local/nvim/plugins.vim, see README.md
+" (nvim/local-plugins.vim is the old place, loaded until ./migrate-local)
 runtime local-plugins.vim
+if filereadable(expand('~/.config/dotfiles-local/nvim/plugins.vim'))
+  source ~/.config/dotfiles-local/nvim/plugins.vim
+endif
 
 call plug#end()
 let mapleader = ','
@@ -364,5 +368,9 @@ let g:VM_default_mappings = 0
 " hi def link LeapLabel IncSearch
 " hi def link FlashLabel WildMenu
 
-" your own settings (optional), loaded last: nvim/local.vim
+" your own settings (optional), loaded last: local/nvim/init.vim
+" (nvim/local.vim is the old place, loaded until ./migrate-local)
 runtime local.vim
+if filereadable(expand('~/.config/dotfiles-local/nvim/init.vim'))
+  source ~/.config/dotfiles-local/nvim/init.vim
+endif

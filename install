@@ -31,6 +31,9 @@ i(){
 echo "Git pull"
 git pull --autostash
 
+# Your own overrides repo in local/: clone or pull it, and link it.
+./sync-local
+
 mkdir -p ~/bin
 
 DIST=$(awk -F= '/^NAME/{print $2}' /etc/os-release)
@@ -157,8 +160,12 @@ if [ ! -f ~/go/bin/golangci-lint ]; then
 	curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh | sh -s -- -b "$(go env GOPATH)"/bin
 fi
 
-# Your own installs and links (optional). Sourced, so lnk, content and i work.
-if [ -f ./install-local ]; then
+# Your own installs and links (optional): local/install, see README.md.
+# Sourced from this directory, so lnk, content and i work: lnk "local/x" ".x".
+# ./install-local is the old place, sourced until ./migrate-local moves it.
+if [ -f ./local/install ]; then
+	. ./local/install
+elif [ -f ./install-local ]; then
 	. ./install-local
 fi
 
