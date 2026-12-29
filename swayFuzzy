@@ -1,7 +1,10 @@
 #!/bin/sh -e
 # Lock sway, showing a pixelated screenshot of each screen on that screen.
 
-[ -e ~/.lockFuzzy-running ] && exit 0
+# Only one at a time. The kernel drops the lock when the processes end, so a
+# crash or power loss can not leave it behind and stop later locks.
+exec 9>"${XDG_RUNTIME_DIR:-/tmp}/swayFuzzy.lock"
+flock -n 9 || exit 0
 
 dir=$(mktemp -d "${XDG_RUNTIME_DIR:-/tmp}/swayFuzzy-XXXXXX")
 trap 'rm -rf "$dir"' EXIT
@@ -18,9 +21,6 @@ done
 
 echo "$(date +"%Y-%m-%dT%H:%M:%S") LOCKED" >> /var/log/i3lock || true
 
-touch ~/.lockFuzzy-running
-# Also when swaylock fails: a stale file would stop every later lock.
-trap 'rm -rf "$dir" ~/.lockFuzzy-running' EXIT
 swaylock "$@"
 
 echo "$(date +"%Y-%m-%dT%H:%M:%S") UNLOCKED" >> /var/log/i3lock || true
