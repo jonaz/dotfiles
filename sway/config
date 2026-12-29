@@ -86,6 +86,8 @@ bindsym $mod+Pause mode "$mode_system"
 
 #lock
 bindsym Mod1+l exec ~/bin/swayLockAndPowerOff
+# lock before every suspend, also when the lid is closed
+exec --no-startup-id swayidle -w before-sleep 'swaylock -f'
 
 # change focus
 bindsym $mod+$left focus left
