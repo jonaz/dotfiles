@@ -69,7 +69,7 @@ vim.keymap.set('n', '<C-l>', '<cmd>lua require(\'fzf-lua\').treesitter()<CR>')
 vim.keymap.set('n', '<C-u>', '<cmd>lua require(\'fzf-lua\').git_status()<CR>')
 
 -- Open MRU in fzf
-vim.keymap.set('n', '<C-o>', '<cmd>lua require(\'fzf-lua\').git_status()<CR>')
+vim.keymap.set('n', '<C-o>', '<cmd>lua require(\'fzf-lua\').oldfiles()<CR>')
 
 -- grep all files in project
 vim.keymap.set('n', '<C-f>', '<cmd>lua require(\'fzf-lua\').live_grep()<CR>')
